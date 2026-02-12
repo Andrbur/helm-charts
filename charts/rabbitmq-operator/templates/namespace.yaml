@@ -1,0 +1,10 @@
+{{ if .Values.create_namespace }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    app.kubernetes.io/component: {{ .Chart.Name }}
+    app.kubernetes.io/name: rabbitmq-system
+    app.kubernetes.io/part-of: rabbitmq
+  name: rabbitmq-system
+{{ end }}
